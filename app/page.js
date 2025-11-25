@@ -19,9 +19,17 @@ export default function PVMSkaiciuokle() {
     percentChange: null,
   });
 
+  // Number formatting with thousand separators
+  const formatNumber = (num) => {
+    return new Intl.NumberFormat('lt-LT', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(num);
+  };
+
   // VAT Calculation
   const calculateVat = () => {
-    const num = parseFloat(amount);
+    const num = parseFloat(amount.replace(/\s/g, '').replace(',', '.'));
     if (isNaN(num)) return;
 
     const rate = vatRate / 100;
@@ -38,43 +46,43 @@ export default function PVMSkaiciuokle() {
     }
 
     setVatResult({
-      netAmount: netAmount.toFixed(2),
-      vatAmount: vatAmount.toFixed(2),
-      grossAmount: grossAmount.toFixed(2),
+      netAmount: formatNumber(netAmount),
+      vatAmount: formatNumber(vatAmount),
+      grossAmount: formatNumber(grossAmount),
     });
   };
 
   // Percentage Calculations
   const calcPercentOf = () => {
-    const p = parseFloat(percentOf.percent);
-    const v = parseFloat(percentOf.value);
+    const p = parseFloat(percentOf.percent.replace(/\s/g, '').replace(',', '.'));
+    const v = parseFloat(percentOf.value.replace(/\s/g, '').replace(',', '.'));
     if (!isNaN(p) && !isNaN(v)) {
       setPercentResults((prev) => ({
         ...prev,
-        percentOf: ((p / 100) * v).toFixed(2),
+        percentOf: formatNumber((p / 100) * v),
       }));
     }
   };
 
   const calcWhatPercent = () => {
-    const part = parseFloat(whatPercent.part);
-    const whole = parseFloat(whatPercent.whole);
+    const part = parseFloat(whatPercent.part.replace(/\s/g, '').replace(',', '.'));
+    const whole = parseFloat(whatPercent.whole.replace(/\s/g, '').replace(',', '.'));
     if (!isNaN(part) && !isNaN(whole) && whole !== 0) {
       setPercentResults((prev) => ({
         ...prev,
-        whatPercent: ((part / whole) * 100).toFixed(2),
+        whatPercent: formatNumber((part / whole) * 100),
       }));
     }
   };
 
   const calcPercentChange = () => {
-    const from = parseFloat(percentChange.from);
-    const to = parseFloat(percentChange.to);
+    const from = parseFloat(percentChange.from.replace(/\s/g, '').replace(',', '.'));
+    const to = parseFloat(percentChange.to.replace(/\s/g, '').replace(',', '.'));
     if (!isNaN(from) && !isNaN(to) && from !== 0) {
       const change = ((to - from) / from) * 100;
       setPercentResults((prev) => ({
         ...prev,
-        percentChange: change.toFixed(2),
+        percentChange: formatNumber(change),
       }));
     }
   };
